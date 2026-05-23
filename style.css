@@ -1,0 +1,203 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap');
+
+:root {
+    --bg-app: #080808;
+    --bg-sidebar: #121214;
+    --border-main: rgba(255, 255, 255, 0.06);
+    --accent-primary: #ffffff;
+    --accent-active: #007aff;
+    --text-primary: #efeff1;
+    --text-secondary: #8e8e93;
+    
+  
+    --header-h: 64px;
+    --sidebar-w: 340px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    outline: none;
+}
+
+body {
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    height: 100vh;
+    overflow: hidden;
+}
+
+main section {
+    display: grid;
+    grid-template-columns: 1fr var(--sidebar-w);
+    grid-template-rows: var(--header-h) 1fr;
+    height: 100vh;
+}
+
+main section .top {
+    grid-column: 1 / 3;
+    background-color: var(--bg-sidebar);
+    border-bottom: 1px solid var(--border-main);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+    z-index: 10;
+}
+
+main section .left {
+    grid-column: 1;
+    grid-row: 2;
+    background-image: 
+        conic-gradient(#1a1a1c 90deg, #121214 90deg 180deg, #1a1a1c 180deg 270deg, #121214 270deg);
+    background-size: 32px 32px; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    overflow: hidden;
+}
+
+main section .right {
+    grid-column: 2;
+    grid-row: 2;
+    background-color: var(--bg-sidebar);
+    border-left: 1px solid var(--border-main);
+    display: flex;
+    flex-direction: column;
+    padding: 32px 24px;
+    gap: 32px;
+    overflow-y: auto; 
+}
+
+
+canvas {
+    max-width: 100%;
+    max-height: 85vh;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.8);
+    border-radius: 4px;
+    background-color: #000;
+}
+
+.btn {
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 13px;
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#download-btn {
+    background-color: var(--accent-primary);
+    color: #000;
+}
+
+#download-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(255,255,255,0.15);
+}
+
+#reset-btn {
+    background: transparent;
+    color: var(--text-secondary);
+    border-color: var(--border-main);
+}
+
+#reset-btn:hover {
+    border-color: #ff3b30;
+    color: #ff3b30;
+}
+
+.filter-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-main);
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.filter-top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-secondary);
+}
+
+input[type="range"] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 3px;
+    background: #2c2c2e;
+    border-radius: 10px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    background: var(--accent-primary);
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid var(--bg-sidebar);
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+.presets-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.preset-card {
+    background: #1c1c1e;
+    border: 1px solid var(--border-main);
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.preset-card:hover, .preset-card.active {
+    border-color: var(--accent-active);
+    background: #252529;
+}
+
+.preset-preview {
+    height: 64px;
+    background: linear-gradient(45deg, #111, #333);
+}
+
+.preset-card p {
+    font-size: 11px;
+    text-align: center;
+    padding: 10px 5px;
+    color: var(--text-secondary);
+}
+
+.placeholder {
+    opacity: 0.3;
+    text-align: center;
+}
+
+.placeholder i {
+    font-size: 80px;
+    margin-bottom: 20px;
+}
+
+.right::-webkit-scrollbar {
+    width: 4px;
+}
+.right::-webkit-scrollbar-thumb {
+    background: #3a3a3c;
+    border-radius: 10px;
+}
